@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Trust</title>
+    <style>
+        table, th, td {
+            border: 1px solid black;
+        }
+
+        td {
+            text-align: center;
+        }
+
+        .and {
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+<div>
+    <b>Trust Chain</b>
+    <ol>
+        <li>Root CA</li>
+        <li>Intermediate CA: Issued by Root CA</li>
+        <li>Localhost: Issued by Intermediate CA</li>
+    </ol>
+
+    <b>NGINX (Certificates)</b>
+    <ul>
+        <li>N1: <code>localhost.pem</code> (End entity only)</li>
+        <li>N2: <code>localhost-intermediate-ca.pem</code> (End entity and issuer)</li>
+        <li>N3: <code>localhost-intermediate-ca-root-ca.pem</code> (Full chain)</li>
+    </ul>
+    <b>Scenarios (Trusted Certificate Authorities)</b>
+    <ul>
+        <li>X1: N/A (Control group, expected to fail for every candidate)</li>
+        <li>X2: <code>root-ca.pem</code> (Root only)</li>
+        <li>X3: <code>intermediate-ca.pem</code> (Issuer only)</li>
+        <li>X4: <code>intermediate-ca-root-ca.pem</code> (Issuer and root)</li>
+        <li>X5: <code>localhost.pem</code> (End entity only)</li>
+        <li>X6: <code>localhost-intermediate-ca.pem</code> (End entity and issuer)</li>
+        <li>X7: <code>localhost-intermediate-ca-root-ca.pem</code> (Full chain)</li>
+    </ul>
+</div>
+<table>
+    <thead>
+    <tr>
+        <th colspan="2">NGINX</th>
+        <th colspan="7">N1</th>
+        <th colspan="7">N2</th>
+        <th colspan="7">N3</th>
+    </tr>
+    <tr>
+        <th>Technology</th>
+        <th>Library/Tool</th>
+        <th>X1</th>
+        <th>X2</th>
+        <th>X3</th>
+        <th>X4</th>
+        <th>X5</th>
+        <th>X6</th>
+        <th>X7</th>
+
+        <th>X1</th>
+        <th>X2</th>
+        <th>X3</th>
+        <th>X4</th>
+        <th>X5</th>
+        <th>X6</th>
+        <th>X7</th>
+
+        <th>X1</th>
+        <th>X2</th>
+        <th>X3</th>
+        <th>X4</th>
+        <th>X5</th>
+        <th>X6</th>
+        <th>X7</th>
+    </tr>
+    </thead>
+    <tbody>
+    <!--tr>
+        <td>Technology</td>
+        <td>Library/Tool</td>
+
+        <td></td>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td></td>
+
+        <td></td>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td></td>
+
+        <td></td>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td></td>
+    </tr-->
+    <tr>
+        <td>Zsh</td>
+        <td>curl</td>
+
+        <td>0</td>
+        <td>0</td>
+        <td>1</td>
+        <td>1</td>
+        <td>1</td>
+        <td>1</td>
+        <td>1</td>
+
+        <td>0</td>
+        <td>1</td>
+        <td>1</td>
+        <td>1</td>
+        <td>1</td>
+        <td>1</td>
+        <td>1</td>
+
+        <td>0</td>
+        <td>1</td>
+        <td>1</td>
+        <td>1</td>
+        <td>1</td>
+        <td>1</td>
+        <td>1</td>
+    </tr>
+    <tr>
+        <td>Java</td>
+        <td>java.net.http.HttpClient</td>
+
+        <td>0</td>
+        <td>0</td>
+        <td>1</td>
+        <td>1</td>
+        <td>1</td>
+        <td>1</td>
+        <td>1</td>
+
+        <td>0</td>
+        <td>1</td>
+        <td>1</td>
+        <td>1</td>
+        <td>1</td>
+        <td>1</td>
+        <td>1</td>
+
+        <td>0</td>
+        <td>1</td>
+        <td>1</td>
+        <td>1</td>
+        <td>1</td>
+        <td>1</td>
+        <td>1</td>
+    </tr>
+    <tr>
+        <td>Node</td>
+        <td>node-fetch</td>
+
+        <td>0</td>
+        <td>0</td>
+        <td>0</td>
+        <td>1</td>
+        <td>0</td>
+        <td>0</td>
+        <td>1</td>
+
+        <td>0</td>
+        <td>1</td>
+        <td>0</td>
+        <td>1</td>
+        <td>0</td>
+        <td>0</td>
+        <td>1</td>
+
+        <td>0</td>
+        <td>1</td>
+        <td>0</td>
+        <td>1</td>
+        <td>0</td>
+        <td>0</td>
+        <td>1</td>
+    </tr>
+    <tr>
+        <td>Python</td>
+        <td>requests</td>
+
+        <td>0</td>
+        <td>0</td>
+        <td>0</td>
+        <td>1</td>
+        <td>0</td>
+        <td>0</td>
+        <td>1</td>
+
+        <td>0</td>
+        <td>1</td>
+        <td>0</td>
+        <td>1</td>
+        <td>0</td>
+        <td>0</td>
+        <td>1</td>
+
+        <td>0</td>
+        <td>1</td>
+        <td>0</td>
+        <td>1</td>
+        <td>0</td>
+        <td>0</td>
+        <td>1</td>
+    </tr>
+    <tr>
+        <td rowspan="2">Rust</td>
+        <td>reqwest</td>
+
+        <td>0</td>
+        <td>0</td>
+        <td>1</td>
+        <td>1</td>
+        <td>0</td>
+        <td>1</td>
+        <td>1</td>
+
+        <td>0</td>
+        <td>1</td>
+        <td>1</td>
+        <td>1</td>
+        <td>0</td>
+        <td>1</td>
+        <td>1</td>
+
+        <td>0</td>
+        <td>1</td>
+        <td>1</td>
+        <td>1</td>
+        <td>0</td>
+        <td>1</td>
+        <td>1</td>
+    </tr>
+    <tr>
+        <td>ureq</td>
+
+        <td>0</td>
+        <td>0</td>
+        <td>1</td>
+        <td>1</td>
+        <td>0</td>
+        <td>0</td>
+        <td>0</td>
+
+        <td>0</td>
+        <td>1</td>
+        <td>1</td>
+        <td>1</td>
+        <td>0</td>
+        <td>0</td>
+        <td>0</td>
+
+        <td>0</td>
+        <td>1</td>
+        <td>1</td>
+        <td>1</td>
+        <td>0</td>
+        <td>0</td>
+        <td>0</td>
+    </tr>
+    </tbody>
+    <tfoot>
+    <tr>
+        <td colspan="2" class="and">AND</td>
+
+        <td class="and">0</td>
+        <td class="and">0</td>
+        <td class="and">0</td>
+        <td class="and">1</td>
+        <td class="and">0</td>
+        <td class="and">0</td>
+        <td class="and">0</td>
+
+        <td class="and">0</td>
+        <td class="and">1</td>
+        <td class="and">0</td>
+        <td class="and">1</td>
+        <td class="and">0</td>
+        <td class="and">0</td>
+        <td class="and">0</td>
+
+        <td class="and">0</td>
+        <td class="and">1</td>
+        <td class="and">0</td>
+        <td class="and">1</td>
+        <td class="and">0</td>
+        <td class="and">0</td>
+        <td class="and">0</td>
+    </tr>
+    </tfoot>
+</table>
+<div>
+    <ul>
+        <li>No difference between <b>N2</b> and <b>N3</b>: No additional gain by including the Root CA in the Keystore.</li>
+        <li>Including the (relatively short-lived) Issuer in the Keystore allows clients to rely on the (relatively long-lived) Root CA only.</li>
+    </ul>
+</div>
+</body>
+</html>

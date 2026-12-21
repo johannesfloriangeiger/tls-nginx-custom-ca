@@ -1,0 +1,14 @@
+# Common
+.DS_Store
+.idea
+certificates
+
+# Java
+java/target
+
+# Node
+node/node_modules
+
+# Rust
+rust/reqwest/target
+rust/ureq/target
